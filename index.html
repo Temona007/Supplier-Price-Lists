@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supplier Price Lists | Estimate Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="logo">Supplier Price Lists</h1>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" id="importCsvBtn" title="Import CSV">Import CSV</button>
+        <input type="file" id="csvInput" accept=".csv" hidden>
+        <div class="privacy-toggle" title="Toggle between customer-facing and internal pricing">
+          <span class="privacy-label" id="privacyLabel">Retail Price</span>
+          <button type="button" class="toggle-switch" id="privacySwitch" aria-label="Toggle pricing view">
+            <span class="toggle-slider"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Supplier</h2>
+        <select id="supplierSelect" class="select">
+          <option value="">Select supplier...</option>
+        </select>
+      </section>
+
+      <section class="panel">
+        <h2>Product Options</h2>
+        <div id="productOptions"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Estimate Profile</h2>
+        <div class="profile-controls">
+          <input type="text" id="profileName" class="input" placeholder="Customer name (e.g. Boris)">
+          <div class="profile-buttons">
+            <button type="button" class="btn btn-primary" id="createProfileBtn">Create</button>
+            <select id="profileSelect" class="select">
+              <option value="">Load profile...</option>
+            </select>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div class="search-bar">
+        <input type="search" id="productSearch" class="input input-search" placeholder="Search products...">
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+
+      <div class="favorites-section" id="favoritesSection">
+        <h2>Favorites <span id="favoriteCount">(0)</span></h2>
+        <div class="favorites-list" id="favoritesList"></div>
+        <button type="button" class="btn btn-primary btn-full" id="generateReportBtn" disabled>Generate Summary Report</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="reportModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Estimate Summary Report</h2>
+        <button type="button" class="btn-close" id="closeReportBtn">&times;</button>
+      </div>
+      <div class="modal-body" id="reportContent"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="copyReportBtn">Copy to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="demo-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
